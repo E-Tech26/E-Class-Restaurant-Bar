@@ -236,7 +236,7 @@ function hideCartToast() {
   }, 250);
 }
 
-const galleryTiles = [...document.querySelectorAll(".gallery-tile, .experience-image-card")];
+let galleryTiles = [];
 const galleryLightbox = document.getElementById("galleryLightbox");
 const galleryLightboxImage = document.getElementById("galleryLightboxImage");
 const galleryLightboxCaption = document.getElementById("galleryLightboxCaption");
@@ -244,6 +244,13 @@ const galleryLightboxClose = document.getElementById("galleryLightboxClose");
 const galleryLightboxPrev = document.getElementById("galleryLightboxPrev");
 const galleryLightboxNext = document.getElementById("galleryLightboxNext");
 let galleryIndex = 0;
+
+function refreshGalleryTiles() {
+  galleryTiles = [...document.querySelectorAll(".gallery-tile, .experience-image-card, .product-card[data-view-product]")]
+    .filter(tile => tile.querySelector("img"));
+}
+
+refreshGalleryTiles();
 
 function showGalleryImage(index) {
   galleryIndex = (index + galleryTiles.length) % galleryTiles.length;
@@ -268,8 +275,11 @@ function closeGalleryLightbox() {
   galleryTiles[galleryIndex].focus();
 }
 
-galleryTiles.forEach((tile, index) => {
-  tile.addEventListener("click", () => openGalleryLightbox(index));
+galleryTiles.forEach(tile => {
+  tile.addEventListener("click", () => {
+    refreshGalleryTiles();
+    openGalleryLightbox(galleryTiles.indexOf(tile));
+  });
 });
 
 galleryLightboxClose.addEventListener("click", closeGalleryLightbox);
@@ -277,6 +287,24 @@ galleryLightboxPrev.addEventListener("click", () => showGalleryImage(galleryInde
 galleryLightboxNext.addEventListener("click", () => showGalleryImage(galleryIndex + 1));
 galleryLightbox.addEventListener("click", event => {
   if (event.target === galleryLightbox) closeGalleryLightbox();
+});
+
+document.addEventListener("click", event => {
+  const card = event.target.closest(".product-card[data-view-product]");
+  if (!card) return;
+  if (event.target.closest("[data-add-product]")) return;
+
+  refreshGalleryTiles();
+  openGalleryLightbox(galleryTiles.indexOf(card));
+});
+
+document.addEventListener("keydown", event => {
+  const card = event.target.closest(".product-card[data-view-product]");
+  if (!card || event.target !== card || (event.key !== "Enter" && event.key !== " ")) return;
+
+  event.preventDefault();
+  refreshGalleryTiles();
+  openGalleryLightbox(galleryTiles.indexOf(card));
 });
 
 function showOrderPlacedToast(reference) {
@@ -751,7 +779,7 @@ function renderMenuProducts(products) {
     }
 
     area.innerHTML = categoryProducts.map(product => `
-      <article class="product-card">
+      <article class="product-card" ${product.image_url ? 'data-view-product tabindex="0" role="button" aria-label="View ' + escapeHtml(product.name) + ' image"' : ""}>
         ${product.image_url ? `<img src="${escapeHtml(product.image_url)}" alt="${escapeHtml(product.name)}" loading="lazy">` : ""}
         <div class="product-card-content">
           <h3>${escapeHtml(product.name)}</h3>
@@ -770,7 +798,9 @@ function renderMenuProducts(products) {
     area.querySelectorAll("[data-add-product]").forEach(button => {
       button.addEventListener("click", () => addProductToCart(button.dataset.addProduct));
     });
+
   });
+  refreshGalleryTiles();
 }
 
 async function loadMenuProducts() {
