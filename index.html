@@ -6,10 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#073b78">
 <meta name="description" content="E-Class Restaurant and Bar – delicious meals, refreshing drinks and a memorable dining experience.">
+<meta property="og:title" content="E-Class Restaurant & Bar">
+<meta property="og:description" content="Delicious meals, refreshing drinks and memorable dining moments.">
+<meta property="og:image" content="images/E-Class%20Logo.png">
 <title>E-Class Restaurant & Bar</title>
 
 <!-- Link CSS -->
-  <link rel="stylesheet" href="styles.css?v=29">
+  <link rel="icon" type="image/png" href="images/E-Class%20Logo.png">
+  <link rel="stylesheet" href="styles.css?v=30">
 </head>
 
 <body>
@@ -17,11 +21,7 @@
 <header class="navbar">
   <div class="container nav-inner">
     <a href="#home" class="logo">
-      <div class="logo-mark">E</div>
-      <div class="logo-text">
-        <strong>E-CLASS RESTAURANT</strong>
-        <span>AND BAR</span>
-      </div>
+      <img class="logo-image" src="images/E-Class%20Logo.png" alt="E-Class Restaurant and Bar" width="900" height="506">
     </a>
 
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
@@ -62,16 +62,9 @@
       </div>
     </div>
   <div class="hero-visual">
-    <div class="hero-live-time" role="timer" aria-live="off">
-      <span class="hero-live-date" id="heroLiveDate"></span>
-      <strong class="hero-live-clock" id="heroLiveClock"></strong>
-    </div>
   <div class="hero-food">
-      <img src="images/menu/special-fried-rice.jpg" alt="Special fried rice" loading="eager" decoding="sync" fetchpriority="high">
+      <img src="images/hero-restaurant.png" alt="E-Class Restaurant and Bar signature meal" loading="eager" decoding="sync" fetchpriority="high">
   </div>
-
-  <div class="floating-label label-one">🍽️ Freshly prepared</div>
-  <div class="floating-label label-two">⭐ Made with care</div>
 </div> 
   </div>
 </section>
@@ -130,21 +123,6 @@
     <div class="section-heading">
       <h2>Place Your Order Now</h2>
     </div>
-
-    <form class="menu-search" id="menuSearchForm" role="search">
-      <label for="menuSearchInput">Search the menu</label>
-      <div class="menu-search-controls">
-        <input
-          id="menuSearchInput"
-          type="search"
-          placeholder="Search for food or drink..."
-          autocomplete="off"
-        >
-        <button type="submit" class="btn btn-primary">Search</button>
-        <button id="clearMenuSearch" class="btn btn-outline-blue" type="button" hidden>Clear</button>
-      </div>
-      <p id="menuSearchStatus" class="menu-search-status" aria-live="polite"></p>
-    </form>
 
     <div class="menu-dropdowns">
 

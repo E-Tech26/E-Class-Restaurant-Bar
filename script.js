@@ -127,6 +127,7 @@ const menuSearchStatus = document.getElementById("menuSearchStatus");
 const menuCategories = [...document.querySelectorAll(".menu-category")];
 
 function filterMenu(query) {
+  if (!menuSearchInput || !menuSearchStatus || !clearMenuSearch) return;
   const normalizedQuery = query.trim().toLowerCase();
   let matchCount = 0;
 
@@ -167,28 +168,34 @@ function filterMenu(query) {
   }
 }
 
-menuSearchForm.addEventListener("submit", event => {
-  event.preventDefault();
-  filterMenu(menuSearchInput.value);
-});
+if (menuSearchForm && menuSearchInput) {
+  menuSearchForm.addEventListener("submit", event => {
+    event.preventDefault();
+    filterMenu(menuSearchInput.value);
+  });
 
-menuSearchInput.addEventListener("input", () => {
-  filterMenu(menuSearchInput.value);
-});
+  menuSearchInput.addEventListener("input", () => {
+    filterMenu(menuSearchInput.value);
+  });
+}
 
-clearMenuSearch.addEventListener("click", () => {
-  menuSearchInput.value = "";
-  filterMenu("");
-  menuSearchInput.focus();
-});
+if (clearMenuSearch && menuSearchInput) {
+  clearMenuSearch.addEventListener("click", () => {
+    menuSearchInput.value = "";
+    filterMenu("");
+    menuSearchInput.focus();
+  });
+}
 
-const menuObserver = new MutationObserver(() => {
-  filterMenu(menuSearchInput.value);
-});
+if (menuSearchInput) {
+  const menuObserver = new MutationObserver(() => {
+    filterMenu(menuSearchInput.value);
+  });
 
-document.querySelectorAll("[data-taa-products]").forEach(productArea => {
-  menuObserver.observe(productArea, { childList: true, subtree: true });
-});
+  document.querySelectorAll("[data-taa-products]").forEach(productArea => {
+    menuObserver.observe(productArea, { childList: true, subtree: true });
+  });
+}
 
 /* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://xgqnvseydmunlqtmjmjl.supabase.co";

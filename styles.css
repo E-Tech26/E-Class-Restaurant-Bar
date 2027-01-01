@@ -181,35 +181,15 @@ button {
 .logo {
   display: flex;
   align-items: center;
-  gap: 11px;
   flex-shrink: 0;
 }
 
-.logo-mark {
-  width: 48px;
-  height: 48px;
-  border-radius: 15px;
-  background: var(--blue);
-  color: white;
-  display: grid;
-  place-items: center;
-  font-size: 1.35rem;
-  font-weight: 900;
-}
-
-.logo-text strong {
+.logo-image {
   display: block;
-  color: var(--blue);
-  font-size: 1.08rem;
-  line-height: 1.2;
-}
-
-.logo-text span {
-  display: block;
-  color: var(--blue2);
-  font-size: .68rem;
-  letter-spacing: 2px;
-  font-weight: 800;
+  width: 170px;
+  height: 64px;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .nav-links {
@@ -348,11 +328,9 @@ button {
 .hero-visual {
   position: relative;
   min-height: 440px;
-  display: grid;
-  grid-template-rows: auto 330px;
-  gap: 8px;
-  align-content: start;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .hero-live-time {
@@ -392,8 +370,8 @@ button {
 }
 
 .hero-food {
-  width: min(330px, 100%);
-  aspect-ratio: 1 / 1;
+  width: min(520px, 100%);
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 28px;
   background: white;
@@ -2115,17 +2093,9 @@ button {
     padding: 62px 0;
   }
 
-  .logo-mark {
-    width: 42px;
-    height: 42px;
-  }
-
-  .logo-text strong {
-    font-size: .93rem;
-  }
-
-  .logo-text span {
-    font-size: .58rem;
+  .logo-image {
+    width: 125px;
+    height: 60px;
   }
 
   .cart-pill {
