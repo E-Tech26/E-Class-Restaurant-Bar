@@ -1,14 +1,14 @@
 :root {
-  --blue: #073b78;
-  --blue2: #0b5eb5;
-  --blue3: #1677d2;
-  --light: #eaf4ff;
-  --pale: #f5f9ff;
+  --blue: #151515;
+  --blue2: #C6A46A;
+  --blue3: #C6A46A;
+  --light: #F5F0E6;
+  --pale: #F5F0E6;
   --white: #fff;
-  --dark: #10243d;
-  --muted: #64748b;
-  --gold: #e6ad42;
-  --shadow: 0 15px 40px rgba(7,59,120,.12);
+  --dark: #151515;
+  --muted: #6b6255;
+  --gold: #C6A46A;
+  --shadow: 0 15px 40px rgba(198,164,106,.12);
   --radius: 20px;
 }
 
@@ -27,7 +27,7 @@ html {
 body {
   font-family: Arial, Helvetica, sans-serif;
   color: var(--dark);
-  background: white;
+  background: #F5F0E6;
   line-height: 1.65;
   overflow-x: hidden;
 }
@@ -165,9 +165,9 @@ button {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: #ffffffed;
+  background: #151515;
   backdrop-filter: blur(15px);
-  box-shadow: 0 4px 25px #073b7810;
+  box-shadow: 0 4px 25px rgba(198,164,106,.12);
 }
 
 .nav-inner {
@@ -202,11 +202,11 @@ button {
 .nav-links a {
   font-size: .88rem;
   font-weight: 700;
-  color: #30445d;
+  color: #fff;
 }
 
 .nav-links a:hover {
-  color: var(--blue2);
+  color: #C6A46A;
 }
 
 .nav-actions {
@@ -2917,5 +2917,158 @@ button {
   }
 }
 
+/* Luxury Ivory and Champagne theme */
+body {
+  background: #F5F0E6;
+  color: #151515;
+}
+
+.navbar {
+  background: #151515;
+  box-shadow: 0 4px 25px rgba(198, 164, 106, .12);
+}
+
+.nav-links a,
+.nav-links a:visited {
+  color: #fff;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: #C6A46A;
+}
+
+.menu-toggle {
+  background: #C6A46A;
+  color: #151515;
+}
+
+.cart-pill,
+.cart-modal-close,
+.banner-drinks-eyebrow,
+.menu-category[open] .category-title {
+  background: #F5F0E6;
+  color: #151515;
+  border-color: #C6A46A;
+}
+
+.hero {
+  background:
+    linear-gradient(110deg, rgba(21, 21, 21, .98), rgba(48, 42, 34, .94)),
+    radial-gradient(circle at 80% 30%, #C6A46A, transparent 35%);
+}
+
+.hero-tag,
+.hero-live-time {
+  background: #F5F0E6;
+  color: #151515;
+  border-color: #C6A46A;
+  box-shadow: 0 12px 28px rgba(198, 164, 106, .18);
+}
+
+.hero h1 span,
+.hero-live-clock,
+.section-heading h2,
+.about-copy h2,
+.category-heading-text h3,
+.product-card-content h3,
+.cart-box h3,
+.checkout-form h3,
+.footer h3 {
+  color: #C6A46A;
+}
+
+.hero-copy,
+.hero-points {
+  color: #fff;
+}
+
+.btn-primary,
+.add-to-cart-btn,
+.whatsapp-order-button,
+.admin-collapsible-summary,
+.cart-quantity-btn {
+  background: #C6A46A;
+  border-color: #C6A46A;
+  color: #151515;
+  box-shadow: 0 8px 22px rgba(198, 164, 106, .25);
+}
+
+.btn-primary:hover,
+.add-to-cart-btn:hover,
+.whatsapp-order-button:hover,
+.cart-quantity-btn:hover {
+  background: #A98750;
+  border-color: #A98750;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline,
+.btn-outline-blue {
+  border-color: #C6A46A;
+  color: #C6A46A;
+  background: transparent;
+}
+
+.btn-outline:hover,
+.btn-outline-blue:hover {
+  background: #C6A46A;
+  color: #151515;
+}
+
+.btn-light {
+  background: #F5F0E6;
+  color: #151515;
+}
+
+.btn-light:hover {
+  background: #C6A46A;
+  color: #151515;
+}
+
+section:not(.hero),
+.highlights,
+.banner,
+.cart-section,
+.menu-section,
+.footer {
+  background-color: #F5F0E6;
+}
+
+.section-heading p,
+.menu-category,
+.product-card,
+.cart-box,
+.form-panel,
+.review-summary,
+.reviews-list,
+.contact-grid,
+.faq-item,
+.footer {
+  border-color: rgba(198, 164, 106, .32);
+}
+
+.footer,
+.footer a,
+.footer p,
+.footer .small-note {
+  color: #151515;
+}
+
+@media (max-width: 780px) {
+  .nav-links {
+    background: #151515;
+  }
+
+  .nav-links a,
+  .nav-links a:visited {
+    color: #fff;
+  }
+
+  .nav-links a:hover {
+    color: #C6A46A;
+  }
+}
 
 
