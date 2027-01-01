@@ -289,6 +289,18 @@ galleryTiles.forEach(tile => {
   });
 });
 
+const logoViewer = document.getElementById("logoViewer");
+if (logoViewer) {
+  logoViewer.addEventListener("click", () => {
+    galleryLightboxImage.src = logoViewer.querySelector("img").src;
+    galleryLightboxImage.alt = logoViewer.querySelector("img").alt;
+    galleryLightboxCaption.textContent = "E-Class Restaurant & Bar";
+    galleryLightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    galleryLightboxClose.focus();
+  });
+}
+
 galleryLightboxClose.addEventListener("click", closeGalleryLightbox);
 galleryLightboxPrev.addEventListener("click", () => showGalleryImage(galleryIndex - 1));
 galleryLightboxNext.addEventListener("click", () => showGalleryImage(galleryIndex + 1));
