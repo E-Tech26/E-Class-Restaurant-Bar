@@ -4,8 +4,8 @@
   const secondLine = document.getElementById("heroTypingSecond");
   if (!firstLine || !secondLine) return;
 
-  const firstText = "Great Food.";
-  const secondText = "Great Moments.";
+  const firstText = "Exceptional Service";
+  const secondText = "Delivered To You.";
   const reducedMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -253,7 +253,7 @@ const galleryLightboxNext = document.getElementById("galleryLightboxNext");
 let galleryIndex = 0;
 
 function refreshGalleryTiles() {
-  galleryTiles = [...document.querySelectorAll(".gallery-tile, .experience-image-card, .product-card[data-view-product]")]
+  galleryTiles = [...document.querySelectorAll(".logo-viewer, .gallery-tile, .experience-image-card, .product-card[data-view-product]")]
     .filter(tile => tile.querySelector("img"));
 }
 
