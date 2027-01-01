@@ -3126,8 +3126,16 @@ section:not(.hero),
 }
 
 .footer-credit {
+  color: #C6A46A !important;
+  font-weight: 800;
+  letter-spacing: .4px;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Keep the fixed WhatsApp button clear of the footer credit. */
+.footer {
+  padding-bottom: 84px;
 }
 
 @media (max-width: 780px) {
