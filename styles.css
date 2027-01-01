@@ -328,9 +328,11 @@ button {
 .hero-visual {
   position: relative;
   min-height: 440px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-rows: auto 330px;
+  gap: 8px;
+  align-content: start;
+  place-items: center;
 }
 
 .hero-live-time {
@@ -370,8 +372,8 @@ button {
 }
 
 .hero-food {
-  width: min(520px, 100%);
-  aspect-ratio: 16 / 10;
+  width: min(330px, 100%);
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: 28px;
   background: white;
