@@ -3068,7 +3068,12 @@ body {
 
 .hero-buttons .btn-light > span[aria-hidden="true"] {
   color: #151515;
-  filter: grayscale(1) contrast(2);
+  filter: grayscale(1) brightness(0);
+}
+
+.hero-buttons .btn-light:hover > span[aria-hidden="true"] {
+  color: #151515;
+  filter: grayscale(1) brightness(0);
 }
 
 section:not(.hero),
@@ -3097,7 +3102,32 @@ section:not(.hero),
 .footer a,
 .footer p,
 .footer .small-note {
-  color: #151515;
+  color: #f5f0e6;
+}
+
+.footer {
+  background: #292724;
+  color: #f5f0e6;
+}
+
+.footer h3,
+.footer h4 {
+  color: #C6A46A;
+}
+
+.footer p,
+.footer a,
+.footer-bottom {
+  color: #f5f0e6;
+}
+
+.footer a:hover {
+  color: #C6A46A;
+}
+
+.footer-credit {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 780px) {
